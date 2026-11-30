@@ -32,7 +32,6 @@
     .brand img{width:63px;height:auto}
     nav a{font-weight:600}
     .hero{padding:clamp(45px,7vw,103px) 0}
-    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,80px);align-items:end}
     h1,h2,h3{line-height:1.02;letter-spacing:-.05em}
     h1{font-size:clamp(3.2rem,8.6vw,8.5rem);font-weight:700}
     h1 em{font-style:normal;color:var(--red)}
@@ -40,12 +39,10 @@
     .button{display:inline-flex;min-height:47px;align-items:center;justify-content:center;padding:10px 18px;background:var(--ink);border:1px solid var(--ink);color:white;text-decoration:none;font-weight:600;cursor:pointer}
     .button:hover{background:var(--blue);border-color:var(--blue)}
     .hero .button{margin-top:26px}
-    .date-poster{min-width:0;background:var(--red);color:var(--paper);padding:clamp(20px,3vw,40px);position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.04;display:flex;flex-direction:column;justify-content:space-between}
-    .date-poster::before,.date-poster::after{content:"";position:absolute;width:62%;aspect-ratio:1;border:1px solid var(--gold);border-radius:50%;opacity:.75;z-index:-1}
-    .date-poster::before{right:-9%;top:-19%}
-    .date-poster::after{right:-22%;top:8%}
-    .poster-label,.poster-zone{font-weight:700;font-size:1rem}
-    .poster-date{display:block;color:var(--gold);font-variant-numeric:tabular-nums;font-size:clamp(4.5rem,11vw,10rem);font-weight:600;line-height:.9;letter-spacing:-.055em}
+    .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
+    .hero-meta .button{margin:0}
+    .opening-note{font-size:1rem;font-weight:500}
+    .opening-note time{font-weight:700}
     .section{padding:clamp(52px,7vw,100px) 0}
     .resources{background:var(--blue);color:#fff}
     h2{font-size:clamp(2.35rem,5vw,5rem);font-weight:700}
@@ -69,8 +66,8 @@
     .form-note{font-size:.94rem}
     .footer{padding:22px 0}
     .footer .wrap{padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
-    @media(max-width:800px){.hero-grid,.resources .wrap,.contact-grid,.example .wrap{grid-template-columns:1fr}.date-poster{width:min(100%,500px);aspect-ratio:1.45}}
-    @media(max-width:480px){.wrap{width:calc(100% - 36px)}.bar .wrap,nav{gap:10px}.nav-modules{display:none}.resource-list div{grid-template-columns:1fr;gap:4px}.date-poster{aspect-ratio:1.3}}
+    @media(max-width:800px){.resources .wrap,.contact-grid,.example .wrap{grid-template-columns:1fr}}
+    @media(max-width:480px){.wrap{width:calc(100% - 36px)}.bar .wrap,nav{gap:10px}.nav-modules{display:none}.resource-list div{grid-template-columns:1fr;gap:4px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
@@ -86,17 +83,15 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="titulo">
-      <div class="wrap hero-grid">
+      <div class="wrap">
         <div>
-          <h1 id="titulo">Coloque a campanha <em>na rua.</em></h1>
-          <p class="intro">Aprove o post, acompanhe os anúncios e prepare a próxima mensagem para seus clientes. O Verso reúne no mesmo lugar o trabalho que a gente faz todo dia na Mugô.</p>
-          <a class="button" id="hero-cta" href="#lista-de-espera">Ver abertura da lista</a>
+          <h1 id="titulo">Mugô Verso</h1>
+          <p class="intro">Planeje o conteúdo, acompanhe anúncios e vendas e fale com seus clientes por WhatsApp e e-mail. Sua equipe faz tudo isso no mesmo lugar.</p>
+          <div class="hero-meta">
+            <a class="button" id="hero-cta" href="#lista-de-espera">Sobre a lista de espera</a>
+            <p class="opening-note" id="opening-note">Inscrições a partir de <time datetime="2027-01-15">15 de janeiro</time></p>
+          </div>
         </div>
-        <aside class="date-poster" aria-label="Abertura da lista de espera">
-          <p class="poster-label" id="poster-label">Abertura da lista de espera</p>
-          <time class="poster-date" datetime="2027-01-15" aria-label="15 de janeiro">15.01</time>
-          <p class="poster-zone">15 de janeiro · horário de Brasília</p>
-        </aside>
       </div>
     </section>
     <section class="section resources" id="recursos" aria-labelledby="recursos-titulo">
@@ -154,14 +149,14 @@
     const form = document.querySelector('#interest');
     const waiting = document.querySelector('#waiting');
     const heroCTA = document.querySelector('#hero-cta');
-    const posterLabel = document.querySelector('#poster-label');
+    const openingNote = document.querySelector('#opening-note');
 
     function updateWaitlist() {
       const isOpen = Date.now() >= opensAt;
       form.hidden = !isOpen;
       waiting.hidden = isOpen;
-      heroCTA.textContent = isOpen ? 'Entrar na lista de espera' : 'Ver abertura da lista';
-      posterLabel.textContent = isOpen ? 'Inscrições abertas' : 'Abertura da lista de espera';
+      heroCTA.textContent = isOpen ? 'Entrar na lista de espera' : 'Sobre a lista de espera';
+      openingNote.hidden = isOpen;
       if (!isOpen) window.setTimeout(updateWaitlist, Math.min(opensAt - Date.now(), 2147483647));
     }
 
