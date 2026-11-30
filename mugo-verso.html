@@ -31,17 +31,30 @@
     .brand{gap:9px;text-decoration:none;font-size:1.1rem;font-weight:700}
     .brand img{width:63px;height:auto}
     nav a{font-weight:600}
-    .hero{padding:clamp(45px,7vw,103px) 0}
+    .hero{padding:clamp(36px,6vw,82px) 0;background:#f6f3ea}
+    .hero-layout{display:grid;grid-template-columns:1fr .92fr;gap:clamp(28px,6vw,90px);align-items:center}
+    .product-name{font-weight:700;margin-bottom:18px;color:var(--red)}
+    .hero h1{font-size:clamp(3.4rem,7.8vw,7.6rem);line-height:.92;font-weight:600;letter-spacing:-.085em}
+    .hero h1 em{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.075em}
+    .campaign{position:relative;min-width:0;margin:0;padding:clamp(17px,2.6vw,36px);background:#e4bb57}
+    .campaign figcaption{padding-bottom:13px;border-bottom:1px solid #172d3460;font-weight:700}
+    .campaign-print{margin-top:15px;background:#163742;color:#fff;padding:clamp(19px,3.4vw,50px);box-shadow:7px 8px 0 #172d3440}
+    .campaign-print p{font:italic 400 clamp(2.6rem,6.5vw,6.5rem)/.86 Georgia,serif;letter-spacing:-.075em}
+    .campaign-print span{display:block;margin-top:18px;color:#ffd978;font-size:.9rem}
+    .campaign details{border-bottom:1px solid #172d3460}
+    .campaign details:first-of-type{margin-top:18px;border-top:1px solid #172d3460}
+    .campaign summary{cursor:pointer;font-weight:700;padding:10px 0}
+    .campaign details p{padding:0 0 11px 17px}
+    @media(max-width:800px){.hero-layout{grid-template-columns:1fr}}
     h1,h2,h3{line-height:1.02;letter-spacing:-.05em}
     h1{font-size:clamp(3.2rem,8.6vw,8.5rem);font-weight:700}
     h1 em{font-style:normal;color:var(--red)}
     .intro{font-size:clamp(1.13rem,2vw,1.4rem);margin-top:22px;max-width:45ch}
     .button{display:inline-flex;min-height:47px;align-items:center;justify-content:center;padding:10px 18px;background:var(--ink);border:1px solid var(--ink);color:white;text-decoration:none;font-weight:600;cursor:pointer}
     .button:hover{background:var(--blue);border-color:var(--blue)}
-    .hero .button{margin-top:26px}
     .hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:28px}
     .hero-meta .button{margin:0}
-    .opening-note{font-size:1rem;font-weight:500}
+    .opening-note{font-size:.94rem;font-weight:500;border-left:2px solid var(--red);padding-left:12px}
     .opening-note time{font-weight:700}
     .section{padding:clamp(52px,7vw,100px) 0}
     .resources{background:var(--blue);color:#fff}
@@ -52,12 +65,6 @@
     .resource-list div:last-child{border-bottom:1px solid #83a8b8}
     .resource-list dt{font-weight:700;color:#ffdc87;font-size:1.14rem}
     .resource-list dd{margin:0;font-size:1.04rem}
-    .example{background:var(--gold)}
-    .example .wrap{display:grid;grid-template-columns:.85fr 1.15fr;align-items:start;gap:clamp(22px,6vw,92px)}
-    .example h2{font-size:clamp(2.25rem,4.4vw,4.25rem)}
-    .example ol{margin:0;padding-left:1.3em;font-size:clamp(1.06rem,1.5vw,1.24rem)}
-    .example li{padding:8px 0 12px 8px}
-    .example li + li{border-top:1px solid #7e642c}
     .contact-grid{border-top:1px solid var(--line);padding-top:32px}
     #interest{display:grid;gap:14px}
     .field{display:grid;gap:4px}
@@ -66,7 +73,7 @@
     .form-note{font-size:.94rem}
     .footer{padding:22px 0}
     .footer .wrap{padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
-    @media(max-width:800px){.resources .wrap,.contact-grid,.example .wrap{grid-template-columns:1fr}}
+    @media(max-width:800px){.resources .wrap,.contact-grid{grid-template-columns:1fr}}
     @media(max-width:480px){.wrap{width:calc(100% - 36px)}.bar .wrap,nav{gap:10px}.nav-modules{display:none}.resource-list div{grid-template-columns:1fr;gap:4px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
@@ -83,20 +90,40 @@
   </header>
   <main>
     <section class="hero" aria-labelledby="titulo">
-      <div class="wrap">
+      <div class="wrap hero-layout">
         <div>
-          <h1 id="titulo">Mugô Verso</h1>
-          <p class="intro">Planeje o conteúdo, acompanhe anúncios e vendas e fale com seus clientes por WhatsApp e e-mail. Sua equipe faz tudo isso no mesmo lugar.</p>
+          <p class="product-name">Mugô Verso</p>
+          <h1 id="titulo">Do primeiro post <em>ao pedido.</em></h1>
+          <p class="intro">Planeje o conteúdo, acompanhe os anúncios e as vendas da loja e organize os envios de WhatsApp e e-mail com sua equipe.</p>
           <div class="hero-meta">
             <a class="button" id="hero-cta" href="#lista-de-espera">Sobre a lista de espera</a>
             <p class="opening-note" id="opening-note">Inscrições a partir de <time datetime="2027-01-15">15 de janeiro</time></p>
           </div>
         </div>
+        <figure class="campaign">
+          <figcaption>Bastidores de uma campanha da Mugô</figcaption>
+          <div class="campaign-print">
+            <p>First<br>Access</p>
+            <span>Acesso antecipado à Black Friday</span>
+          </div>
+          <details>
+            <summary>O cadastro</summary>
+            <p>Uma página de acesso antecipado recebia os cadastros. De lá, a pessoa seguia para o grupo de WhatsApp.</p>
+          </details>
+          <details>
+            <summary>A abertura</summary>
+            <p>O e-mail e o WhatsApp avisavam quando a loja abria e como usar os cupons da campanha.</p>
+          </details>
+          <details>
+            <summary>O acompanhamento</summary>
+            <p>No Verso, a equipe pode acompanhar as campanhas de mídia e consultar pedidos e receita da loja.</p>
+          </details>
+        </figure>
       </div>
     </section>
     <section class="section resources" id="recursos" aria-labelledby="recursos-titulo">
       <div class="wrap">
-        <h2 id="recursos-titulo">O que dá pra fazer no Verso</h2>
+        <h2 id="recursos-titulo">O que sua equipe faz no Verso</h2>
         <dl class="resource-list">
           <div><dt>Dados e mídia paga</dt><dd>Veja pedidos e receita da loja e acompanhe como estão rodando as campanhas de Meta Ads e Google Ads.</dd></div>
           <div><dt>Conteúdo</dt><dd>Deixe o briefing, a arte e a legenda no mesmo calendário. Acompanhe o que está agendado em cada rede.</dd></div>
@@ -104,16 +131,6 @@
           <div><dt>E-mail marketing</dt><dd>Monte um e-mail, envie um teste, escolha o público e programe o envio ou uma sequência automática.</dd></div>
           <div><dt>IA e tarefas</dt><dd>Use a IA para ajudar a ler os resultados. Quando surgir uma ação, crie um briefing e atribua as tarefas à equipe.</dd></div>
         </dl>
-      </div>
-    </section>
-    <section class="section example" aria-labelledby="example-title">
-      <div class="wrap">
-        <h2 id="example-title">A coleção nova chega sexta.</h2>
-        <ol>
-          <li>Deixe o post de lançamento agendado e o briefing da campanha com a equipe.</li>
-          <li>Prepare o e-mail para quem já compra na loja e a mensagem de WhatsApp para sua lista.</li>
-          <li>Com a campanha no ar, acompanhe anúncios, pedidos e receita para decidir o próximo passo.</li>
-        </ol>
       </div>
     </section>
     <section class="section" id="lista-de-espera" aria-labelledby="lista-titulo">
