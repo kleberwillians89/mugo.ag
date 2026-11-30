@@ -32,20 +32,20 @@
     .brand img{width:63px;height:auto}
     nav a{font-weight:800}
     .hero{padding:clamp(45px,7vw,103px) 0}
-    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,80px);align-items:end}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,80px);align-items:end}
     h1,h2,h3{line-height:1.02;letter-spacing:-.045em}
-    h1{font-size:clamp(3rem,7vw,7.1rem);font-weight:850}
+    h1{font-size:clamp(3.2rem,8.6vw,8.5rem);font-weight:850}
     h1 em{font-style:normal;color:var(--red)}
     .intro{font-size:clamp(1.13rem,2vw,1.4rem);margin-top:22px;max-width:45ch}
     .button{display:inline-flex;min-height:47px;align-items:center;justify-content:center;padding:10px 18px;background:var(--ink);border:1px solid var(--ink);color:white;text-decoration:none;font-weight:800;cursor:pointer}
     .button:hover{background:var(--blue);border-color:var(--blue)}
     .hero .button{margin-top:26px}
-    .date-poster{min-width:0;background:var(--gold);color:var(--ink);padding:clamp(20px,3vw,40px);position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.04;display:flex;flex-direction:column;justify-content:space-between}
-    .date-poster::before,.date-poster::after{content:"";position:absolute;width:62%;aspect-ratio:1;border:1px solid currentColor;border-radius:50%;opacity:.42;z-index:-1}
-    .date-poster::before{right:-13%;top:-17%}
-    .date-poster::after{right:-28%;top:12%}
+    .date-poster{min-width:0;background:var(--red);color:var(--paper);padding:clamp(20px,3vw,40px);position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.04;display:flex;flex-direction:column;justify-content:space-between}
+    .date-poster::before,.date-poster::after{content:"";position:absolute;width:62%;aspect-ratio:1;border:1px solid var(--gold);border-radius:50%;opacity:.75;z-index:-1}
+    .date-poster::before{right:-9%;top:-19%}
+    .date-poster::after{right:-22%;top:8%}
     .poster-label,.poster-zone{font-weight:850;font-size:1rem}
-    .poster-date{display:block;font-variant-numeric:tabular-nums;font-size:clamp(3.6rem,9vw,8.5rem);font-weight:800;line-height:.9;letter-spacing:-.095em}
+    .poster-date{display:block;color:var(--gold);font-variant-numeric:tabular-nums;font-size:clamp(4.5rem,11vw,10rem);font-weight:800;line-height:.9;letter-spacing:-.095em}
     .section{padding:clamp(52px,7vw,100px) 0}
     .resources{background:var(--blue);color:#fff}
     h2{font-size:clamp(2.35rem,5vw,5rem);font-weight:850}
@@ -55,6 +55,12 @@
     .resource-list div:last-child{border-bottom:1px solid #83a8b8}
     .resource-list dt{font-weight:850;color:#ffdc87;font-size:1.14rem}
     .resource-list dd{margin:0;font-size:1.04rem}
+    .example{background:var(--gold)}
+    .example .wrap{display:grid;grid-template-columns:.85fr 1.15fr;align-items:start;gap:clamp(22px,6vw,92px)}
+    .example h2{font-size:clamp(2.25rem,4.4vw,4.25rem)}
+    .example ol{margin:0;padding-left:1.3em;font-size:clamp(1.06rem,1.5vw,1.24rem)}
+    .example li{padding:8px 0 12px 8px}
+    .example li + li{border-top:1px solid #7e642c}
     .contact-grid{border-top:1px solid var(--line);padding-top:32px}
     #interest{display:grid;gap:14px}
     .field{display:grid;gap:4px}
@@ -63,7 +69,7 @@
     .form-note{font-size:.94rem}
     .footer{padding:22px 0}
     .footer .wrap{padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
-    @media(max-width:800px){.hero-grid,.resources .wrap,.contact-grid{grid-template-columns:1fr}.date-poster{width:min(100%,500px);aspect-ratio:1.45}}
+    @media(max-width:800px){.hero-grid,.resources .wrap,.contact-grid,.example .wrap{grid-template-columns:1fr}.date-poster{width:min(100%,500px);aspect-ratio:1.45}}
     @media(max-width:480px){.wrap{width:calc(100% - 36px)}.bar .wrap,nav{gap:10px}.nav-modules{display:none}.resource-list div{grid-template-columns:1fr;gap:4px}.date-poster{aspect-ratio:1.3}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
@@ -82,8 +88,8 @@
     <section class="hero" aria-labelledby="titulo">
       <div class="wrap hero-grid">
         <div>
-          <h1 id="titulo">O marketing da sua equipe, <em>num lugar só.</em></h1>
-          <p class="intro">Veja como os anúncios estão indo, aprove o post da semana e prepare a próxima mensagem para seus clientes. É o tipo de trabalho que a gente faz todo dia na Mugô. O Verso junta tudo isso.</p>
+          <h1 id="titulo">Coloque a campanha <em>na rua.</em></h1>
+          <p class="intro">Aprove o post, acompanhe os anúncios e prepare a próxima mensagem para seus clientes. O Verso reúne no mesmo lugar o trabalho que a gente faz todo dia na Mugô.</p>
           <a class="button" id="hero-cta" href="#lista-de-espera">Ver abertura da lista</a>
         </div>
         <aside class="date-poster" aria-label="Abertura da lista de espera">
@@ -103,6 +109,16 @@
           <div><dt>E-mail marketing</dt><dd>Monte um e-mail, envie um teste, escolha o público e programe o envio ou uma sequência automática.</dd></div>
           <div><dt>IA e tarefas</dt><dd>Use a IA para ajudar a ler os resultados. Quando surgir uma ação, crie um briefing e atribua as tarefas à equipe.</dd></div>
         </dl>
+      </div>
+    </section>
+    <section class="section example" aria-labelledby="example-title">
+      <div class="wrap">
+        <h2 id="example-title">A coleção nova chega sexta.</h2>
+        <ol>
+          <li>Deixe o post de lançamento agendado e o briefing da campanha com a equipe.</li>
+          <li>Prepare o e-mail para quem já compra na loja e a mensagem de WhatsApp para sua lista.</li>
+          <li>Com a campanha no ar, acompanhe anúncios, pedidos e receita para decidir o próximo passo.</li>
+        </ol>
       </div>
     </section>
     <section class="section" id="lista-de-espera" aria-labelledby="lista-titulo">
